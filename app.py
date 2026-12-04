@@ -17,11 +17,11 @@ import streamlit as st
 # PAGE CONFIG & BACKEND API CONFIGURATION
 # =========================================================
 
-APP_TITLE = "Political Facts Pakistan Â· Party Chairmen & Leaders Desk"
+APP_TITLE = "Political Facts Pakistan Ã‚Â· Party Chairmen & Leaders Desk"
 
 st.set_page_config(
     page_title=APP_TITLE,
-    page_icon="âš–ï¸",
+    page_icon="Ã¢Å¡â€“Ã¯Â¸Â",
     layout="centered",
     initial_sidebar_state="expanded",
 )
@@ -46,8 +46,8 @@ GROQ_MODEL_NAME = "llama-3.3-70b-versatile"
 GROQ_CHAT_URL = "https://api.groq.com/openai/v1/chat/completions"
 
 GEMINI_MODELS = [
-    "gemini-2.5-flash",
-    "gemini-2.0-flash",
+    "gemini-3.5-flash-lite",
+    "gemini-3.8-flash",
     "gemini-flash-latest",
 ]
 
@@ -179,42 +179,42 @@ TRUTH_RATINGS = {
         "color": "#15803D",
         "bg": "#F0FDF4",
         "border": "#86EFAC",
-        "icon": "â—",
+        "icon": "Ã¢â€”Â",
         "tagline": "Accurate and backed by verified public record.",
     },
     "MOSTLY TRUE": {
         "color": "#3F6212",
         "bg": "#F7FEE7",
         "border": "#BEF264",
-        "icon": "â—",
+        "icon": "Ã¢â€”Â",
         "tagline": "Accurate overall, though additional context helps.",
     },
     "HALF TRUE": {
         "color": "#B45309",
         "bg": "#FFFBEB",
         "border": "#FCD34D",
-        "icon": "â—",
+        "icon": "Ã¢â€”Â",
         "tagline": "Partially accurate, but leaves out key details or timelines.",
     },
     "MOSTLY FALSE": {
         "color": "#C2410C",
         "bg": "#FFF7ED",
         "border": "#FDBA74",
-        "icon": "â—‹",
+        "icon": "Ã¢â€”â€¹",
         "tagline": "Contains a small element of truth but overlooks major facts.",
     },
     "FALSE": {
         "color": "#B91C1C",
         "bg": "#FEF2F2",
         "border": "#FCA5A5",
-        "icon": "âœ•",
+        "icon": "Ã¢Å“â€¢",
         "tagline": "Not supported by the public record.",
     },
 }
 
 
 # =========================================================
-# VERIFIED REAL STATEMENTS DATABASE â€” ALL PARTY CHAIRMEN & LEADERS
+# VERIFIED REAL STATEMENTS DATABASE Ã¢â‚¬â€ ALL PARTY CHAIRMEN & LEADERS
 # =========================================================
 
 BASE_LEADERS = {
@@ -271,7 +271,7 @@ BASE_LEADERS = {
                 "topics": ["poverty", "welfare", "inflation", "poor", "china", "jobs", "economy"],
                 "quote": "The Chinese took out over 700 million people in 30 years out of poverty. In other words, they thought about the weak in the society and secondly over 400 ministerial level people were thrown into jails for corruption.",
                 "rating": "MOSTLY TRUE",
-                "ruling_note": "World Bank data confirms over 700â€“800 million lifted from poverty in China; anti-corruption figures refer to senior officials investigated.",
+                "ruling_note": "World Bank data confirms over 700Ã¢â‚¬â€œ800 million lifted from poverty in China; anti-corruption figures refer to senior officials investigated.",
                 "event": "International Conference on Civilizational Values",
                 "location": "Islamabad, Pakistan",
                 "date": "May 27, 2021",
@@ -969,7 +969,7 @@ st.markdown(
 # =========================================================
 
 with st.sidebar:
-    st.markdown("## ðŸ‘¤ Account & History")
+    st.markdown("## Ã°Å¸â€˜Â¤ Account & History")
 
     if not st.session_state.logged_in_user:
         tab_login, tab_signup = st.tabs(["Login", "Sign Up"])
@@ -1003,7 +1003,7 @@ with st.sidebar:
             st.rerun()
 
         st.divider()
-        st.markdown("### ðŸ“œ Saved History")
+        st.markdown("### Ã°Å¸â€œÅ“ Saved History")
         records = get_user_history(current_user)
 
         if not records:
@@ -1287,8 +1287,8 @@ def transcribe_mic(audio_file, lang_code):
 st.markdown(
     """
     <div class="pf-masthead">
-        <div class="pf-kicker">ALL PARTY CHAIRMEN & NATIONAL LEADERS Â· VERIFIED STATEMENTS</div>
-        <h1>âš–ï¸ Political Facts Pakistan</h1>
+        <div class="pf-kicker">ALL PARTY CHAIRMEN & NATIONAL LEADERS Ã‚Â· VERIFIED STATEMENTS</div>
+        <h1>Ã¢Å¡â€“Ã¯Â¸Â Political Facts Pakistan</h1>
         <p>Pakistani Politicians Facts, Statements & Debate Desk.</p>
     </div>
     """,
@@ -1307,7 +1307,7 @@ legend_html += "</div>"
 st.markdown(legend_html, unsafe_allow_html=True)
 
 language = st.radio(
-    "Language / Ø²Ø¨Ø§Ù†:",
+    "Language / Ã˜Â²Ã˜Â¨Ã˜Â§Ã™â€ :",
     ["English", "Urdu"],
     horizontal=True,
 )
@@ -1318,7 +1318,7 @@ language = st.radio(
 # =========================================================
 
 tab_debate, tab_chatbot = st.tabs(
-    [f"ðŸŽ™ï¸ Compare Leaders ({len(LEADERS)} Available)", "ðŸ’¬ Fact-Check Chatbot"]
+    [f"Ã°Å¸Å½â„¢Ã¯Â¸Â Compare Leaders ({len(LEADERS)} Available)", "Ã°Å¸â€™Â¬ Fact-Check Chatbot"]
 )
 
 
@@ -1391,7 +1391,7 @@ with tab_debate:
         placeholder="Type your question here...",
     )
 
-    with st.expander("ðŸŽ¤ Speak your question using microphone"):
+    with st.expander("Ã°Å¸Å½Â¤ Speak your question using microphone"):
         mic_lang = st.radio("Microphone Language", ["English", "Urdu"], horizontal=True, key="mic_lang")
         rec_audio = st.audio_input("Tap to record", sample_rate=16000)
         if st.button("Use Voice Question"):
@@ -1433,20 +1433,20 @@ with tab_debate:
             st.session_state.verdict = ""
             st.session_state.audio_cache = {}
             st.session_state.round_count = 1
-            round_title = "Round 1 â€” Individual Statements"
+            round_title = "Round 1 Ã¢â‚¬â€ Individual Statements"
         elif mode == "user_question":
             st.session_state.round_count += 1
             st.session_state.verdict = ""
-            round_title = f"Round {st.session_state.round_count} â€” Live User Question"
+            round_title = f"Round {st.session_state.round_count} Ã¢â‚¬â€ Live User Question"
         else:
             st.session_state.round_count += 1
             st.session_state.verdict = ""
-            round_title = f"Round {st.session_state.round_count} â€” Rebuttal"
+            round_title = f"Round {st.session_state.round_count} Ã¢â‚¬â€ Rebuttal"
 
         st.divider()
-        st.markdown(f"## ðŸŽ™ï¸ {round_title}")
+        st.markdown(f"## Ã°Å¸Å½â„¢Ã¯Â¸Â {round_title}")
         if mode == "user_question":
-            st.info(f"**ðŸ™‹ Your Live Question:** â€œ{clean_q}â€")
+            st.info(f"**Ã°Å¸â„¢â€¹ Your Live Question:** Ã¢â‚¬Å“{clean_q}Ã¢â‚¬Â")
 
         lookup_question = topic.strip() if mode == "rebuttal" else clean_q
         used_set = set(tuple(pair) for pair in st.session_state.used_quotes)
@@ -1493,7 +1493,7 @@ CRITICAL RULES:
 - Focus 100% on {leader} ONLY. Do NOT mention, compare, or refer to any other political leader.
 - ALWAYS refer to {leader} by name in the third person (e.g., "{leader} stated that..."). NEVER use "I", "me", or "my".
 - Connect {leader}'s verified statement below clearly to the question "{clean_q}" using 2 short, crystal-clear sentences.
-- Do NOT write the date or location inside your sentencesâ€”they appear separately at the bottom.
+- Do NOT write the date or location inside your sentencesÃ¢â‚¬â€they appear separately at the bottom.
 - {language_rule(language)}
 """
                 usr_p = (
@@ -1510,7 +1510,7 @@ CRITICAL RULES:
 - Focus 100% on {leader} ONLY. Do NOT mention or mix other leaders into this card.
 - ALWAYS refer to {leader} by name in the third person (e.g., "{leader}'s position is..."). NEVER use "I", "me", or "my".
 - Answer the user's live question directly in 2 short sentences using ONLY {leader}'s verified statement below.
-- Do NOT write the date or location inside your sentencesâ€”they appear separately at the bottom.
+- Do NOT write the date or location inside your sentencesÃ¢â‚¬â€they appear separately at the bottom.
 - {language_rule(language)}
 """
                 usr_p = (
@@ -1525,7 +1525,7 @@ You are a debate narrator presenting {leader}'s rebuttal using a fresh verified 
 CRITICAL RULES:
 - ALWAYS refer to {leader} by name in the third person. NEVER use "I", "me", or "my".
 - Explain in 2 clear sentences how {leader}'s statement below contrasts with another speaker from Round 1.
-- Stay strictly faithful to {leader}'s verified quoteâ€”never invent new promises or numbers.
+- Stay strictly faithful to {leader}'s verified quoteÃ¢â‚¬â€never invent new promises or numbers.
 - Do NOT write the date or location inside your sentences.
 - {language_rule(language)}
 """
@@ -1541,7 +1541,7 @@ CRITICAL RULES:
                     stream_ai(sys_p, usr_p, temperature=0.15, max_tokens=260)
                 )
                 if not already_exhausted:
-                    st.caption(f"ðŸ“… {stmt['date']}  Â·  ðŸ“ {stmt['location']}")
+                    st.caption(f"Ã°Å¸â€œâ€¦ {stmt['date']}  Ã‚Â·  Ã°Å¸â€œÂ {stmt['location']}")
                 st.session_state.results.append(
                     {
                         "round_num": st.session_state.round_count,
@@ -1577,12 +1577,12 @@ CRITICAL RULES:
     # Display Clearly Separated Statement Cards Grouped by Round
     if st.session_state.results and not start_btn and not rebuttal_btn:
         st.divider()
-        st.markdown(f"## ðŸ“° Statements on: â€œ{st.session_state.debate_topic}â€")
+        st.markdown(f"## Ã°Å¸â€œÂ° Statements on: Ã¢â‚¬Å“{st.session_state.debate_topic}Ã¢â‚¬Â")
 
         current_round_banner = None
 
         for idx, item in enumerate(st.session_state.results):
-            round_name = item.get("round", "Round 1 â€” Individual Statements")
+            round_name = item.get("round", "Round 1 Ã¢â‚¬â€ Individual Statements")
             if round_name != current_round_banner:
                 current_round_banner = round_name
                 st.markdown(
@@ -1591,14 +1591,14 @@ CRITICAL RULES:
                 )
                 if item.get("user_q"):
                     st.markdown(
-                        f"<div class='audience-q-banner'>ðŸ™‹ Audience Question: â€œ{item['user_q']}â€</div>",
+                        f"<div class='audience-q-banner'>Ã°Å¸â„¢â€¹ Audience Question: Ã¢â‚¬Å“{item['user_q']}Ã¢â‚¬Â</div>",
                         unsafe_allow_html=True,
                     )
 
             leader = item["leader"]
             info = LEADERS[leader]
             stmt = item["stmt"]
-            role_label = f" Â· {info['role']}" if info.get("role") else ""
+            role_label = f" Ã‚Â· {info['role']}" if info.get("role") else ""
 
             if stmt is None:
                 st.markdown(
@@ -1646,23 +1646,23 @@ CRITICAL RULES:
                     <div class="section-label">{summary_label}</div>
                     <div class="pf-summary-box">{item['debate_line']}</div>
                     <div class="pf-quote-block">
-                        <b>Exact Verified Statement:</b> â€œ{stmt['quote']}â€
+                        <b>Exact Verified Statement:</b> Ã¢â‚¬Å“{stmt['quote']}Ã¢â‚¬Â
                     </div>
                     <div class="pf-ruling-note">
                         <b>Fact-Check Note:</b> {stmt.get('ruling_note', rating_meta['tagline'])}
                     </div>
                     <div class="pf-sources-footer">
                         <b>Source:</b>
-                        <span class="meta-tag">ðŸŽ¤ {stmt['event']}</span>
-                        <span class="meta-tag">ðŸ“… {stmt['date']}</span>
-                        <span class="meta-tag">ðŸ“ {stmt['location']}</span>
+                        <span class="meta-tag">Ã°Å¸Å½Â¤ {stmt['event']}</span>
+                        <span class="meta-tag">Ã°Å¸â€œâ€¦ {stmt['date']}</span>
+                        <span class="meta-tag">Ã°Å¸â€œÂ {stmt['location']}</span>
                     </div>
                 </div>
                 """,
                 unsafe_allow_html=True,
             )
 
-            if st.button(f"ðŸ”Š Listen to {leader}", key=f"play_{idx}"):
+            if st.button(f"Ã°Å¸â€Å  Listen to {leader}", key=f"play_{idx}"):
                 voice = info["ur_voice"] if language == "Urdu" else info["en_voice"]
                 with st.spinner("Preparing audio..."):
                     try:
@@ -1683,8 +1683,8 @@ CRITICAL RULES:
         # IN-BETWEEN DEBATE: USER ASKS A LIVE FOLLOW-UP QUESTION
         # =====================================================
         st.divider()
-        st.markdown("## ðŸ™‹ Ask Your Own Question Mid-Debate")
-        st.caption("Ask a new question directly to the selected leadersâ€”each leader responds with their closest unused verified statement without repeating earlier quotes.")
+        st.markdown("## Ã°Å¸â„¢â€¹ Ask Your Own Question Mid-Debate")
+        st.caption("Ask a new question directly to the selected leadersÃ¢â‚¬â€each leader responds with their closest unused verified statement without repeating earlier quotes.")
 
         mid_col1, mid_col2 = st.columns([3.2, 1])
         with mid_col1:
@@ -1707,7 +1707,7 @@ CRITICAL RULES:
         answered_items = [r for r in st.session_state.results if r.get("stmt") is not None]
         if len(answered_items) >= 2:
             st.divider()
-            st.markdown("## ðŸ§‘â€âš–ï¸ Final Moderator Ruling")
+            st.markdown("## Ã°Å¸Â§â€˜Ã¢â‚¬ÂÃ¢Å¡â€“Ã¯Â¸Â Final Moderator Ruling")
             st.caption("Click below if you want the moderator to conclude and state which statement is strongest for the public.")
 
             if st.button("Generate Final Ruling & Verdict", type="primary", use_container_width=True):
@@ -1763,7 +1763,7 @@ RULES:
             if st.session_state.verdict:
                 st.info(st.session_state.verdict)
 
-                if st.button("ðŸ”Š Listen to Final Ruling", key="play_verdict"):
+                if st.button("Ã°Å¸â€Å  Listen to Final Ruling", key="play_verdict"):
                     voice = "ur-PK-UzmaNeural" if language == "Urdu" else "en-US-AriaNeural"
                     with st.spinner("Preparing audio..."):
                         try:
@@ -1778,7 +1778,7 @@ RULES:
 
     # Add New Statement Expander
     st.divider()
-    with st.expander("âž• Add a New Verified Statement or Party Chairman"):
+    with st.expander("Ã¢Å¾â€¢ Add a New Verified Statement or Party Chairman"):
         with st.form("add_quote", clear_on_submit=True):
             f_col1, f_col2 = st.columns(2)
             with f_col1:
@@ -1786,7 +1786,7 @@ RULES:
                 custom_leader = st.text_input("Or Enter New Chairman / Leader Name (Optional)", placeholder="e.g., Sirajul Haq")
             with f_col2:
                 new_rating = st.selectbox("Truth Meter Rating", list(TRUTH_RATINGS.keys()))
-                new_party = st.text_input("Party & Role (If New Leader)", placeholder="e.g., PTI Â· Chairman")
+                new_party = st.text_input("Party & Role (If New Leader)", placeholder="e.g., PTI Ã‚Â· Chairman")
 
             new_quote = st.text_area("Exact Real Quote")
             new_note = st.text_input("Fact-Check Note", placeholder="e.g., Verified from official parliamentary record.")
@@ -1805,7 +1805,7 @@ RULES:
                     if target_name not in st.session_state.leaders_db:
                         st.session_state.leaders_db[target_name] = {
                             "role": new_party.strip() or "Party Chairman",
-                            "party": new_party.split("Â·")[0].strip() if "Â·" in new_party else "Independent",
+                            "party": new_party.split("Ã‚Â·")[0].strip() if "Ã‚Â·" in new_party else "Independent",
                             "is_chairman": True,
                             "color": "#1E3A8A",
                             "en_voice": "en-US-GuyNeural",
@@ -1835,9 +1835,9 @@ RULES:
 # TAB 2: FACT-CHECK CHATBOT (ANSWERS ANY QUESTION)
 # =========================================================
 with tab_chatbot:
-    st.markdown("## ðŸ’¬ Ask Any Political Fact Question")
+    st.markdown("## Ã°Å¸â€™Â¬ Ask Any Political Fact Question")
     st.caption(
-        "Ask whether a government fulfilled its promises, check party chairmen's statements, or compare policiesâ€”in English or Urdu."
+        "Ask whether a government fulfilled its promises, check party chairmen's statements, or compare policiesÃ¢â‚¬â€in English or Urdu."
     )
 
     chat_top1, chat_top2 = st.columns([3, 1])
